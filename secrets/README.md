@@ -52,6 +52,6 @@ agenix -e <file>.age        # rotate a value ($EDITOR, re-encrypts on save)
 agenix -r                   # after editing agenix-rules.nix (new recipients)
 agenix -c                   # check recipients vs rules
 git commit && git push
-nixos-rebuild switch --flake .#tnas423 --target-host aneekl@192.168.1.16 --use-remote-sudo
+nixos-rebuild switch --flake .#tnas423 --target-host aneekl@192.168.1.16 --elevate=sudo
 systemctl restart podman-<name>   # containers keep old env until restarted
 ```
