@@ -27,7 +27,6 @@
     "appcleaner"
     "brave-browser"
     "discord"
-    "helium"
     "iina"
     "microsoft-auto-update"
     "microsoft-excel"
