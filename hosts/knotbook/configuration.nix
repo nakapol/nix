@@ -1,0 +1,43 @@
+{ pkgs, ... }:
+
+{
+  imports = [ ../../modules/darwin.nix ];
+
+  system.primaryUser = "nakapol";
+  system.stateVersion = 6;
+
+  # Declared so home-manager picks up username/home automatically.
+  users.users.nakapol = {
+    name = "nakapol";
+    home = "/Users/nakapol";
+  };
+
+  # GUI terminal from nixpkgs (gets a /Applications link); remaining
+  # GUI apps stay as nix-managed casks below.
+  environment.systemPackages = with pkgs; [ wezterm ];
+
+  home-manager.useGlobalPkgs = true;
+  home-manager.useUserPackages = true;
+  # Existing ~/.zshrc, ~/.oh-my-zsh etc. are moved aside, not deleted.
+  home-manager.backupFileExtension = "backup";
+  home-manager.users.nakapol = import ./home.nix;
+
+  homebrew.casks = [
+    "appcleaner"
+    "iina"
+    "microsoft-auto-update"
+    "microsoft-excel"
+    "microsoft-powerpoint"
+    "microsoft-word"
+    "orbstack"
+    "raspberry-pi-imager"
+    "the-unarchiver"
+    "vesktop"
+    "vorssaint"
+  ];
+
+  homebrew.masApps = {
+    Bitwarden = 1352778147;
+    wBlock = 6746388723;
+  };
+}
