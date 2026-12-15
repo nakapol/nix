@@ -8,9 +8,6 @@
   home.stateVersion = "26.11";
   programs.home-manager.enable = true;
 
-  # rustup toolchain (replaces `source ~/.cargo/env` from the old ~/.zprofile).
-  home.sessionPath = [ "$HOME/.cargo/bin" ];
-
   programs.bash.enable = true;
 
   programs.zsh = {

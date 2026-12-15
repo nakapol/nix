@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   imports = [ ../../modules/darwin.nix ];
@@ -18,12 +18,16 @@
 
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
+  home-manager.extraSpecialArgs = { inherit inputs; };
   # Existing ~/.zshrc, ~/.oh-my-zsh etc. are moved aside, not deleted.
   home-manager.backupFileExtension = "backup";
   home-manager.users.nakapol = import ./home.nix;
 
   homebrew.casks = [
     "appcleaner"
+    "brave-browser"
+    "discord"
+    "helium"
     "iina"
     "microsoft-auto-update"
     "microsoft-excel"
@@ -31,9 +35,15 @@
     "microsoft-word"
     "orbstack"
     "raspberry-pi-imager"
+    "spotify"
+    "stremio"
+    "tailscale-app"
+    "telegram"
     "the-unarchiver"
     "vesktop"
     "vorssaint"
+    "waterfox"
+    "zen"
   ];
 
   homebrew.masApps = {

@@ -8,6 +8,8 @@
   inputs.nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
   inputs.home-manager.url = "github:nix-community/home-manager/release-26.11";
   inputs.home-manager.inputs.nixpkgs.follows = "nixpkgs";
+  inputs.fenix.url = "github:nix-community/fenix";
+  inputs.fenix.inputs.nixpkgs.follows = "nixpkgs";
 
   outputs = { self, nixpkgs, agenix,... }@inputs: {
     nixosConfigurations.tnas423 = nixpkgs.lib.nixosSystem {

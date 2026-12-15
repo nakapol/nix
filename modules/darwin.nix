@@ -1,6 +1,10 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
+  fonts.packages = with pkgs; [
+    atkinson-hyperlegible-mono
+    intel-one-mono
+  ];
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.gc = {
     automatic = true;

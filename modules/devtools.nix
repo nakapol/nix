@@ -1,5 +1,15 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
+let
+  fenixPkgs = inputs.fenix.packages.${pkgs.stdenv.hostPlatform.system};
+  rust = fenixPkgs.stable.withComponents [
+    "cargo"
+    "clippy"
+    "rust-src"
+    "rustc"
+    "rustfmt"
+  ];
+in
 {
   # 1:1 port of `brew leaves` (top-level formulae). Transitive deps
   # (openssl, readline, gettext, ...) come from nixpkgs automatically.
@@ -31,6 +41,7 @@
     protobuf
     python3
     restic
+    rust-analyzer
     xdelta
-  ];
+  ] ++ [ rust ];
 }
