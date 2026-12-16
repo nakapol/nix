@@ -63,7 +63,8 @@ hosts/
     configuration.nix      host identity (hostName, stateVersion)
     hardware-configuration.nix   generated, do not hand-edit
     boot.nix               systemd-boot + dual-ESP mirror
-    networking.nix         bond0 -> br0, static IP
+    networking.nix         bond0 -> br0, static IP (nftables firewall)
+    tailscale.nix          tailnet client, nftables mode
     sysctl.nix             kernel/network tuning
     core.nix               timezone, zram, base packages, git config
     storage.nix            hd-idle spindown, bcachefs scrub
