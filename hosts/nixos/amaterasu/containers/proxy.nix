@@ -3,7 +3,7 @@
 { pkgs, lib, config, ... }:
 
 {
-  age.secrets."proxy.env".file = ../secrets/proxy.env.age;
+  age.secrets."proxy.env".file = ../../../../secrets/proxy.env.age;
 
   environment.etc."caddy/Caddyfile".text = ''
     {
