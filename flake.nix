@@ -35,16 +35,16 @@
       specialArgs = {inherit inputs;};
       modules = [
         agenix.nixosModules.default
-        ./modules/nix.nix
-        ./hosts/amaterasu
-        ./hosts/amaterasu/hardware-configuration.nix
-        ./hosts/amaterasu/boot.nix
-        ./hosts/amaterasu/networking.nix
-        ./hosts/amaterasu/sysctl.nix
-        ./hosts/amaterasu/core.nix
-        ./hosts/amaterasu/storage.nix
-        ./hosts/amaterasu/graphics.nix
-        ./hosts/amaterasu/users.nix
+        ./modules/shared/nix.nix
+        ./hosts/nixos/amaterasu/configuration.nix
+        ./hosts/nixos/amaterasu/hardware-configuration.nix
+        ./hosts/nixos/amaterasu/boot.nix
+        ./hosts/nixos/amaterasu/networking.nix
+        ./hosts/nixos/amaterasu/sysctl.nix
+        ./hosts/nixos/amaterasu/core.nix
+        ./hosts/nixos/amaterasu/storage.nix
+        ./hosts/nixos/amaterasu/graphics.nix
+        ./hosts/nixos/amaterasu/users.nix
         ./containers/proxy.nix
         ./containers/homeassistant.nix
         ./containers/misc.nix
@@ -56,13 +56,13 @@
       system = "aarch64-darwin";
       specialArgs = {inherit inputs;};
       modules = [
-        ./modules/nix.nix
+        ./modules/shared/nix.nix
         home-manager.darwinModules.home-manager
-        ./hosts/apollon
-        ./hosts/apollon/darwin.nix
+        ./hosts/darwin/apollon/configuration.nix
+        ./hosts/darwin/apollon/darwin.nix
       ];
       # home.nix + devtools.nix are home-manager user modules and are
-      # wired via hosts/apollon/default.nix (home-manager.users.nakapol.imports).
+      # wired via hosts/darwin/apollon/configuration.nix (home-manager.users.nakapol.imports).
     };
   };
 }
