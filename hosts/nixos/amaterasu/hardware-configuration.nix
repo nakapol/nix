@@ -14,7 +14,7 @@
   fileSystems."/" = {
     device = "UUID=3cae2a3a-015b-43d8-9c27-0bb840994bee";
     fsType = "bcachefs";
-    options = [ "degraded" ];
+    options = [ "noatime" "degraded" ];
   };
 
   fileSystems."/boot" = {
