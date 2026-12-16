@@ -35,14 +35,13 @@ inline `1000`).
 
 Consumed via `environmentFiles` by every container in
 `containers/misc.nix` (actual, bytestash, it-tools, mazanoke,
-release-bot, vaultwarden). File currently contains empty values —
-dead entries should be deleted on the next rekey.
+release-bot, vaultwarden).
 
 | Key | Used by | Recreate |
 |---|---|---|
 | `VAULT_ADMIN_TOKEN` | Vaultwarden admin panel | `openssl rand -base64 48`. NOTE: container also sets inline `ADMIN_TOKEN=""` — check env precedence when rotating |
-| `BYTE_JWT` | Bytestash `JWT_SECRET` (currently empty!) | `openssl rand -base64 48`, then set real auth up |
-| `RELEASE_TG_TOKEN` / `RELEASE_TG_CHAT` | release-bot Telegram config (currently empty) | @BotFather for token; chat ID via `getUpdates` |
+| `BYTE_JWT` | Bytestash `JWT_SECRET` | `openssl rand -base64 48` |
+| `RELEASE_TG_TOKEN` / `RELEASE_TG_CHAT` | release-bot Telegram config | @BotFather for token; chat ID via `getUpdates` |
 
 ## Rekey cheat sheet
 
