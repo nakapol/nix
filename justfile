@@ -5,14 +5,12 @@
 deploy-apollon:
     sudo darwin-rebuild switch --flake .#apollon
 
-# Deploy to the NAS (amaterasu). The Mac can't compile an x86_64-linux
-# closure, so --build-host hands the build to the NAS itself.
-deploy-amaterasu:
-    nix run nixpkgs#nixos-rebuild -- switch \
-        --flake .#amaterasu \
-        --target-host aneekl@192.168.1.16 \
-        --build-host aneekl@192.168.1.16 \
-        --elevate=sudo
+# Deploy to the NAS (amaterasu). Default is remote (from this Mac): the
+# Mac can't compile an x86_64-linux closure, so --build-host hands the
+# build to the NAS itself. Use `just deploy-amaterasu local` when run
+# inside a repo checkout ON the NAS.
+deploy-amaterasu mode='remote':
+    @if [ '{{mode}}' = 'local' ]; then sudo nixos-rebuild switch --flake .#amaterasu; else nix run nixpkgs#nixos-rebuild -- switch --flake .#amaterasu --target-host aneekl@192.168.1.16 --build-host aneekl@192.168.1.16 --elevate=sudo; fi
 
 # Type-check amaterasu without building anything
 check-amaterasu:

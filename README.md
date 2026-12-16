@@ -80,6 +80,7 @@ the build to the NAS) and `check-*` type-checks a whole host config with
 ```sh
 just deploy-apollon       # this Mac
 just deploy-amaterasu     # NAS over SSH, builds on the NAS
+                          #   (add `local` when run inside a checkout on the NAS)
 just check-amaterasu      # near-instant eval, no build
 just check-apollon
 just fmt                   # alejandra, excludes compose2nix output
