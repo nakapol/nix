@@ -14,7 +14,7 @@
 in {
   # 1:1 port of `brew leaves` (top-level formulae). Transitive deps
   # (openssl, readline, gettext, ...) come from nixpkgs automatically.
-  # Deliberate deviations, see modules/darwin.nix and homebrew.casks:
+  # Deliberate deviations, see ./darwin.nix and homebrew.casks:
   # python@3.13/3.14/3.15 -> single python3 (nothing depended on the old ones),
   # node@26 -> nodejs_26, mole/musl-cross/pi-coding-agent -> nix-managed brews,
   # wezterm -> environment.systemPackages (gets an /Applications link).

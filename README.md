@@ -5,29 +5,36 @@ Declarative machines: NixOS NAS + nix-darwin Mac, one flake, one `nixpkgs`.
 ## Layout
 
 The flake is the one import graph: `flake.nix` lists every module each
-machine loads, in order. No nix file imports another. Each host owns its
-modules under `hosts/<name>/`; only genuinely shared bits live in
-`modules/` (`nix.nix` — nix settings for both machines).
+machine loads, in order. No nix file imports another. Hosts live under
+`hosts/<os>/<name>/`; genuinely shared bits live in `modules/`
+(`shared/` for both OSes — currently just `nix.nix`; `nixos/`,
+`darwin/` reserved for OS-shared modules as the fleet grows).
 
 ```
 flake.nix                  the one import graph
-modules/nix.nix            shared nix settings (both hosts)
-hosts/amaterasu/           NixOS NAS (x86_64-linux)
-  default.nix              host identity (hostName, stateVersion)
-  hardware-configuration.nix   generated, do not hand-edit
-  boot.nix                 systemd-boot + dual-ESP mirror
-  networking.nix           bond0 -> br0, static IP
-  sysctl.nix               kernel/network tuning
-  core.nix                 timezone, zram, base packages, git config
-  storage.nix              hd-idle spindown, bcachefs scrub
-  graphics.nix             i915 QuickSync / VA-API / OpenCL
-  users.nix                aneekl user, SSH, agenix password
-  docker.nix               optional docker backend (not enabled in flake)
-hosts/apollon/             darwin Mac (aarch64-darwin)
-  default.nix              identity, homebrew casks/masApps, home-manager wiring
-  darwin.nix               fonts, nix-managed brew formulae
-  home.nix                 user persona (zsh, shell init)
-  devtools.nix             CLI package list (ported from `brew leaves`) + fenix rust
+hosts/
+  nixos/                   NixOS machines
+    amaterasu/             the NAS (x86_64-linux)
+      configuration.nix    host identity (hostName, stateVersion)
+      hardware-configuration.nix   generated, do not hand-edit
+      boot.nix             systemd-boot + dual-ESP mirror
+      networking.nix       bond0 -> br0, static IP
+      sysctl.nix           kernel/network tuning
+      core.nix             timezone, zram, base packages, git config
+      storage.nix          hd-idle spindown, bcachefs scrub
+      graphics.nix         i915 QuickSync / VA-API / OpenCL
+      users.nix            aneekl user, SSH, agenix password
+      docker.nix           optional docker backend (not enabled in flake)
+  darwin/                  darwin machines
+    apollon/               this Mac (aarch64-darwin)
+      configuration.nix    identity, homebrew, home-manager wiring
+      darwin.nix           fonts, nix-managed brew formulae
+      home.nix             user persona (zsh, shell init)
+      devtools.nix         CLI package list (from `brew leaves`) + fenix rust
+modules/
+  shared/nix.nix           nix settings for both OSes
+  nixos/                   (reserved)
+  darwin/                  (reserved)
 containers/                podman stacks (compose2nix), imported by flake
   proxy.nix                caddy, pocket-id, tinyauth
   homeassistant.nix        homeassistant
