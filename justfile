@@ -1,0 +1,27 @@
+# Fleet commands: build on the target, orchestrate from here (apollon).
+# See https://parkerjones.dev/posts/nix-fleet-one-flake/
+
+# Deploy to this Mac (apollon)
+deploy-apollon:
+    sudo darwin-rebuild switch --flake .#apollon
+
+# Deploy to the NAS (amaterasu). The Mac can't compile an x86_64-linux
+# closure, so --build-host hands the build to the NAS itself.
+deploy-amaterasu:
+    nix run nixpkgs#nixos-rebuild -- switch \
+        --flake .#amaterasu \
+        --target-host aneekl@192.168.1.16 \
+        --build-host aneekl@192.168.1.16 \
+        --elevate=sudo
+
+# Type-check amaterasu without building anything
+check-amaterasu:
+    nix eval --raw .#nixosConfigurations.amaterasu.config.system.build.toplevel.drvPath
+
+# Type-check apollon without building anything
+check-apollon:
+    nix eval --raw .#darwinConfigurations.apollon.system.drvPath
+
+# Format nix files (containers/ excluded: compose2nix output)
+fmt:
+    nix run .#formatter.aarch64-darwin -- $(git ls-files '*.nix' | grep -v '^containers/')

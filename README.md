@@ -62,6 +62,21 @@ password, add `--ask-elevate-password`, or set
 `security.sudo.wheelNeedsPassword = false` on the NAS for
 passwordless rebuilds (no TTY exists for a prompt otherwise).
 
+## Fleet commands (`justfile`)
+
+The same workflow, packaged: deploy targets build on the target machine
+(your Mac can't compile the x86_64 NAS closure, so `--build-host` hands
+the build to the NAS) and `check-*` type-checks a whole host config with
+`nix eval` — no build. Needs `just` (e.g. `nix run nixpkgs#just`).
+
+```sh
+just deploy-apollon       # this Mac
+just deploy-amaterasu     # NAS over SSH, builds on the NAS
+just check-amaterasu      # near-instant eval, no build
+just check-apollon
+just fmt                   # alejandra, excludes compose2nix output
+```
+
 ## Where this repo lives (remotes)
 
 Origin is your Tangled knot (`origin`). The pre-wipe rule still stands:
