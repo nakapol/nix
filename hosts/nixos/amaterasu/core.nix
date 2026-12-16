@@ -21,7 +21,7 @@
   programs.git = {
     enable = true;
     config = {
-      user.name = "aneekl";
+      user.name = "Nattapong Klumphet";
       user.email = "aneekl014@gmail.com";
     };
   };
