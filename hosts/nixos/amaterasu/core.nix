@@ -18,13 +18,7 @@
     jq
   ];
 
-  programs.git = {
-    enable = true;
-    config = {
-      user.name = "aneekl";
-      user.email = "aneekl014@gmail.com";
-    };
-  };
+  programs.git.enable = true;
 
   virtualisation.containers.registries.settings = {
     unqualified-search-registries = ["docker.io"];
