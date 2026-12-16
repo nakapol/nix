@@ -24,8 +24,8 @@
 
   programs.git = {
     enable = true;
-    userName = "Nattapong Klumphet";
-    userEmail = "aneekl014@gmail.com";
+    settings.user.name = "Nattapong Klumphet";
+    settings.user.email = "aneekl014@gmail.com";
   };
 
   programs.bash.enable = true;
