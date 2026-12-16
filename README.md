@@ -10,36 +10,36 @@ Mac (`apollon`, M1):
 sudo darwin-rebuild switch --flake .#apollon
 ```
 
-NAS (`amaterasu`, run from anywhere with SSH access):
+NAS (`amaterasu`, run from your Mac — `nixos-rebuild` isn't installed on
+macOS, so run it from nixpkgs; all real work happens on the NAS):
 
 ```sh
-nixos-rebuild switch --flake .#amaterasu \
-  --target-host aneekl@192.168.1.16 --elevate=sudo
+nix run nixpkgs#nixos-rebuild -- switch --flake .#amaterasu \
+  --target-host aneekl@192.168.1.16 --build-host aneekl@192.168.1.16 \
+  --elevate=sudo
 ```
 
-Activation needs root on the NAS: nixos-rebuild SSHes in as `aneekl`
-(wheel) and elevates with remote sudo. Passwordless sudo for wheel is
-required (`security.sudo.wheelNeedsPassword = false`), since the SSH
-session has no TTY for a password prompt.
+`--build-host` matters: your Mac can't compile the x86_64 closure, so
+the NAS builds its own config and your Mac just orchestrates.
 
-Rebuilding from the M1 Mac? Add `--build-host aneekl@192.168.1.16` so
-the NAS compiles its own x86_64 closure instead of the Mac.
+Activation needs root on the NAS: nixos-rebuild SSHes in as `aneekl`
+(wheel) and elevates with remote sudo. If the NAS still wants a sudo
+password, add `--ask-elevate-password`, or set
+`security.sudo.wheelNeedsPassword = false` on the NAS for
+passwordless rebuilds (no TTY exists for a prompt otherwise).
 
 ## Where this repo lives (remotes)
 
-No remote yet (Dec 2026) — the laptop clone is the only copy. Pick one
-before wipe-day (see checklist below):
+Origin is your Tangled knot (`origin`). The pre-wipe rule still stands:
+keep a second copy somewhere you control (bundle on USB is enough) —
+a knot you can't reach is a backup you don't have.
 
-1. **Bare repo on the NAS** (simplest, no third party):
-   `git init --bare ~/nixos-config.git` on the NAS, then
-   `git remote add nas aneekl@192.168.1.16:~/nixos-config.git`.
-   Ciphertext never leaves your machines.
-2. **GitHub private repo** — fine as a second push target, but the
-   `.age` ciphertext becomes harvestable (accept: tokens are rotatable).
-   Never push before the PQ conversion if you go this route.
-3. **Tangled knot on the NAS** (later) — self-hosted forge via their
-   NixOS module, plain git underneath, NixOS-microVM CI could run
-   `nix flake check` per push.
+Notes that still apply:
+
+- `.age` ciphertext on the knot is harvestable in theory (accepted:
+  tokens are rotatable, PQ conversion deferred).
+- Before wipe-day, the checklist below still decides whether you
+  survive losing the laptop.
 
 ## Pre-wipe checklist (laptop)
 
