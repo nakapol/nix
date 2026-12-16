@@ -1,8 +1,4 @@
-{ pkgs, ... }:
-
-{
-  imports = [ ./nix.nix ];
-
+{pkgs, ...}: {
   fonts.packages = with pkgs; [
     atkinson-hyperlegible-mono
     intel-one-mono
@@ -17,7 +13,7 @@
       upgrade = false;
       cleanup = "uninstall";
     };
-    taps = [ "filosottile/musl-cross" ];
+    taps = ["filosottile/musl-cross"];
     brews = [
       # Linux cross compilers (nixpkgs pkgsCross is not a drop-in for this workflow)
       "filosottile/musl-cross/musl-cross"

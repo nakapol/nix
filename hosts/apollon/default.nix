@@ -1,11 +1,8 @@
-{ pkgs, inputs, ... }:
-
 {
-  imports = [
-    ../../modules/darwin.nix
-    inputs.home-manager.darwinModules.home-manager
-  ];
-
+  pkgs,
+  inputs,
+  ...
+}: {
   system.primaryUser = "nakapol";
   system.stateVersion = 6;
 
@@ -21,14 +18,14 @@
 
   # GUI terminal from nixpkgs (gets a /Applications link); remaining
   # GUI apps stay as nix-managed casks below.
-  environment.systemPackages = with pkgs; [ wezterm ];
+  environment.systemPackages = with pkgs; [wezterm];
 
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
-  home-manager.extraSpecialArgs = { inherit inputs; };
+  home-manager.extraSpecialArgs = {inherit inputs;};
   # Existing ~/.zshrc, ~/.oh-my-zsh etc. are moved aside, not deleted.
   home-manager.backupFileExtension = "backup";
-  home-manager.users.nakapol = import ./home.nix;
+  home-manager.users.nakapol.imports = [./home.nix ./devtools.nix];
 
   homebrew.casks = [
     "appcleaner"

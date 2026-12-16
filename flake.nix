@@ -15,42 +15,54 @@
   inputs.fenix.url = "github:nix-community/fenix";
   inputs.fenix.inputs.nixpkgs.follows = "nixpkgs";
 
-  inputs.flake-parts.url = "github:hercules-ci/flake-parts";
-  inputs.flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs";
+  outputs = inputs @ {
+    self,
+    nixpkgs,
+    agenix,
+    nix-darwin,
+    home-manager,
+    fenix,
+    ...
+  }: let
+    forAllSystems = nixpkgs.lib.genAttrs ["x86_64-linux" "aarch64-darwin"];
+  in {
+    formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.alejandra);
 
-  inputs.systems.url = "github:nix-systems/default";
-
-  outputs = inputs@{ flake-parts, ... }:
-    flake-parts.lib.mkFlake { inherit inputs; } {
-      systems = import inputs.systems;
-
-      perSystem = { pkgs, ... }: {
-        formatter = pkgs.alejandra;
-      };
-
-      flake = {
-        nixosConfigurations.amaterasu = inputs.nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          specialArgs = { inherit inputs; };
-          modules = [
-            inputs.agenix.nixosModules.default
-            ./hosts/amaterasu
-            ./modules/core.nix
-            ./modules/users.nix
-            # ./modules/docker.nix
-            ./modules/nas-storage.nix
-            ./containers/proxy.nix
-            ./containers/homeassistant.nix
-            ./containers/misc.nix
-            ./containers/seedbox.nix
-          ];
-        };
-
-        darwinConfigurations.apollon = inputs.nix-darwin.lib.darwinSystem {
-          system = "aarch64-darwin";
-          specialArgs = { inherit inputs; };
-          modules = [ ./hosts/apollon ];
-        };
-      };
+    # One import graph, laid bare. Every module a machine loads is
+    # listed here; nix files themselves import nothing.
+    nixosConfigurations.amaterasu = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = {inherit inputs;};
+      modules = [
+        agenix.nixosModules.default
+        ./modules/nix.nix
+        ./hosts/amaterasu
+        ./hosts/amaterasu/hardware-configuration.nix
+        ./hosts/amaterasu/boot.nix
+        ./hosts/amaterasu/networking.nix
+        ./hosts/amaterasu/sysctl.nix
+        ./hosts/amaterasu/core.nix
+        ./hosts/amaterasu/storage.nix
+        ./hosts/amaterasu/graphics.nix
+        ./hosts/amaterasu/users.nix
+        ./containers/proxy.nix
+        ./containers/homeassistant.nix
+        ./containers/misc.nix
+        ./containers/seedbox.nix
+      ];
     };
+
+    darwinConfigurations.apollon = nix-darwin.lib.darwinSystem {
+      system = "aarch64-darwin";
+      specialArgs = {inherit inputs;};
+      modules = [
+        ./modules/nix.nix
+        home-manager.darwinModules.home-manager
+        ./hosts/apollon
+        ./hosts/apollon/darwin.nix
+      ];
+      # home.nix + devtools.nix are home-manager user modules and are
+      # wired via hosts/apollon/default.nix (home-manager.users.nakapol.imports).
+    };
+  };
 }
