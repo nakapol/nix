@@ -2,6 +2,40 @@
 
 Declarative machines: NixOS NAS + nix-darwin Mac, one flake, one `nixpkgs`.
 
+## Layout
+
+The flake is the one import graph: `flake.nix` lists every module each
+machine loads, in order. No nix file imports another. Each host owns its
+modules under `hosts/<name>/`; only genuinely shared bits live in
+`modules/` (`nix.nix` — nix settings for both machines).
+
+```
+flake.nix                  the one import graph
+modules/nix.nix            shared nix settings (both hosts)
+hosts/amaterasu/           NixOS NAS (x86_64-linux)
+  default.nix              host identity (hostName, stateVersion)
+  hardware-configuration.nix   generated, do not hand-edit
+  boot.nix                 systemd-boot + dual-ESP mirror
+  networking.nix           bond0 -> br0, static IP
+  sysctl.nix               kernel/network tuning
+  core.nix                 timezone, zram, base packages, git config
+  storage.nix              hd-idle spindown, bcachefs scrub
+  graphics.nix             i915 QuickSync / VA-API / OpenCL
+  users.nix                aneekl user, SSH, agenix password
+  docker.nix               optional docker backend (not enabled in flake)
+hosts/apollon/             darwin Mac (aarch64-darwin)
+  default.nix              identity, homebrew casks/masApps, home-manager wiring
+  darwin.nix               fonts, nix-managed brew formulae
+  home.nix                 user persona (zsh, shell init)
+  devtools.nix             CLI package list (ported from `brew leaves`) + fenix rust
+containers/                podman stacks (compose2nix), imported by flake
+  proxy.nix                caddy, pocket-id, tinyauth
+  homeassistant.nix        homeassistant
+  misc.nix                 actual, bytestash, it-tools, mazanoke, release-bot, vaultwarden
+  seedbox.nix              jellyfin, sonarr, radarr, prowlarr, qbittorrent, seerr, byparr, recyclarr
+secrets/                   agenix: rules + .age files
+```
+
 ## Rebuild
 
 Mac (`apollon`, M1):
@@ -51,18 +85,14 @@ Losing this machine without these means locked-out secrets:
 - [ ] `secrets/README.md` is the recovery manual — it lists every key
   and how to re-mint it
 
-## Mac layout
+## Editing
 
-- `hosts/apollon/` — Darwin host: system config, user home, Homebrew bridge
-- `modules/darwin.nix` — shared macOS bits (nix settings, GC, nix-managed brews)
-- `modules/devtools.nix` — CLI package list (ported from `brew leaves`)
+- Format with the flake formatter: `nix fmt`.
+- Secrets: see `secrets/README.md` (agenix).
+- `containers/` is compose2nix-generated output, imported by the flake
+  as-is — don't hand-edit the service definitions.
 
-Homebrew remains only as a declarative backend (casks + 3 formulae
-with no nixpkgs equivalent: `musl-cross`, `mole`, `pi-coding-agent`).
-Phase B (later): replace the remaining casks natively, then run brew's
-`uninstall.sh` and drop the `homebrew` block.
-
-## Homebrew rules
+## Homebrew rules (apollon)
 
 - Casks are nix-declared (`homebrew.casks`); never `brew install` one by
   hand — `cleanup = "uninstall"` deletes it on the next rebuild.
@@ -71,6 +101,11 @@ Phase B (later): replace the remaining casks natively, then run brew's
   or their own self-updaters instead.
 - `node` stays on brew: it's `pi-coding-agent`'s dependency, not a user
   install (your own node is nix's `nodejs_26`).
+
+Homebrew remains only as a declarative backend (casks + 3 formulae
+with no nixpkgs equivalent: `musl-cross`, `mole`, `pi-coding-agent`).
+Phase B (later): replace the remaining casks natively, then run brew's
+`uninstall.sh` and drop the `homebrew` block.
 
 ## Fresh device (apollon)
 
