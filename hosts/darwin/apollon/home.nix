@@ -4,6 +4,12 @@
   home.stateVersion = "26.11";
   programs.home-manager.enable = true;
 
+  programs.git = {
+    enable = true;
+    userName = "Nattapong Klumphet";
+    userEmail = "aneekl014@gmail.com";
+  };
+
   programs.bash.enable = true;
 
   programs.zsh = {
