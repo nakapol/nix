@@ -40,6 +40,7 @@
         ./hosts/nixos/amaterasu/hardware-configuration.nix
         ./hosts/nixos/amaterasu/boot.nix
         ./hosts/nixos/amaterasu/networking.nix
+        ./hosts/nixos/amaterasu/tailscale.nix
         ./hosts/nixos/amaterasu/sysctl.nix
         ./hosts/nixos/amaterasu/core.nix
         ./hosts/nixos/amaterasu/storage.nix
