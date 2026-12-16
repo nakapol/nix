@@ -163,7 +163,6 @@
       "TINYAUTH_OAUTH_PROVIDERS_POCKETID_USERINFOURL" = "http://pocket-id:1411/api/oidc/userinfo";
     };
     environmentFiles = [
-      # "/run/agenix/proxy.env"
       config.age.secrets."proxy.env".path
     ];
     volumes = [

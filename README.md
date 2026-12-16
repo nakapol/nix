@@ -4,16 +4,16 @@ Declarative machines: NixOS NAS + nix-darwin Mac, one flake, one `nixpkgs`.
 
 ## Rebuild
 
-Mac (`knotbook`, M1):
+Mac (`apollon`, M1):
 
 ```sh
-sudo darwin-rebuild switch --flake .#knotbook
+sudo darwin-rebuild switch --flake .#apollon
 ```
 
-NAS (`tnas423`, run from anywhere with SSH access):
+NAS (`amaterasu`, run from anywhere with SSH access):
 
 ```sh
-nixos-rebuild switch --flake .#tnas423 \
+nixos-rebuild switch --flake .#amaterasu \
   --target-host aneekl@192.168.1.16 --elevate=sudo
 ```
 
@@ -53,7 +53,7 @@ Losing this machine without these means locked-out secrets:
 
 ## Mac layout
 
-- `hosts/knotbook/` — Darwin host: system config, user home, Homebrew bridge
+- `hosts/apollon/` — Darwin host: system config, user home, Homebrew bridge
 - `modules/darwin.nix` — shared macOS bits (nix settings, GC, nix-managed brews)
 - `modules/devtools.nix` — CLI package list (ported from `brew leaves`)
 
@@ -72,9 +72,9 @@ Phase B (later): replace the remaining casks natively, then run brew's
 - `node` stays on brew: it's `pi-coding-agent`'s dependency, not a user
   install (your own node is nix's `nodejs_26`).
 
-## Fresh device (knotbook)
+## Fresh device (apollon)
 
-Bootstrap: install Nix, then `nix run nix-darwin -- switch --flake .#knotbook`.
+Bootstrap: install Nix, then `nix run nix-darwin -- switch --flake .#apollon`.
 After that, plain `darwin-rebuild switch` as usual.
 
 Before the first rebuild:

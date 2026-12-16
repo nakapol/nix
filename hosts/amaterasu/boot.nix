@@ -1,0 +1,24 @@
+{ pkgs, ... }:
+
+{
+  # Bootloader & Dual-ESP Redundancy
+  boot.loader.systemd-boot = {
+    enable = true;
+    configurationLimit = 10;
+    extraInstallCommands = ''
+      if ! mountpoint -q /boot2; then
+        echo "ERROR: second ESP is not mounted at /boot2" >&2
+        exit 1
+      fi
+
+      ${pkgs.rsync}/bin/rsync -rt --delete /boot/ /boot2/
+    '';
+  };
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  fileSystems."/boot2" = {
+    device = "/dev/disk/by-label/nixboot1";
+    fsType = "vfat";
+    options = [ "umask=0077" "nofail" ];
+  };
+}
