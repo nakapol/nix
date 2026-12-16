@@ -45,10 +45,10 @@
         ./hosts/nixos/amaterasu/storage.nix
         ./hosts/nixos/amaterasu/graphics.nix
         ./hosts/nixos/amaterasu/users.nix
-        ./containers/proxy.nix
-        ./containers/homeassistant.nix
-        ./containers/misc.nix
-        ./containers/seedbox.nix
+        ./hosts/nixos/amaterasu/containers/proxy.nix
+        ./hosts/nixos/amaterasu/containers/homeassistant.nix
+        ./hosts/nixos/amaterasu/containers/misc.nix
+        ./hosts/nixos/amaterasu/containers/seedbox.nix
       ];
     };
 
