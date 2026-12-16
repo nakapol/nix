@@ -11,12 +11,12 @@ below must be recreated from scratch using this file.
 
 | Key (file content) | Used by | Recreate |
 |---|---|---|
-| bcrypt hash (single value) | `aneekl` login (`modules/users.nix`) | `mkpasswd -m bcrypt`, then `agenix -e aneekl-password.age`, rebuild NAS |
+| bcrypt hash (single value) | `aneekl` login (`hosts/nixos/amaterasu/users.nix`) | `mkpasswd -m bcrypt`, then `agenix -e aneekl-password.age`, rebuild NAS |
 
 ## `proxy.env.age`
 
 Consumed via `environmentFiles` by `caddy`, `pocket-id`, `tinyauth`
-(`containers/proxy.nix`).
+(`hosts/nixos/amaterasu/containers/proxy.nix`).
 
 | Key | Used by | Recreate |
 |---|---|---|
@@ -34,8 +34,8 @@ inline `1000`).
 ## `misc.env.age`
 
 Consumed via `environmentFiles` by every container in
-`containers/misc.nix` (actual, bytestash, it-tools, mazanoke,
-release-bot, vaultwarden).
+`hosts/nixos/amaterasu/containers/misc.nix` (actual, bytestash, it-tools,
+mazanoke, release-bot, vaultwarden).
 
 | Key | Used by | Recreate |
 |---|---|---|
@@ -46,7 +46,7 @@ release-bot, vaultwarden).
 ## Rekey cheat sheet
 
 ```sh
-cd secrets
+cd hosts/nixos/amaterasu/secrets   # this repo root
 agenix -e <file>.age        # rotate a value ($EDITOR, re-encrypts on save)
 agenix -r                   # after editing agenix-rules.nix (new recipients)
 agenix -c                   # check recipients vs rules
