@@ -6,6 +6,8 @@
 
   programs.ssh = {
     enable = true;
+    # OpenSSH defaults suffice; hm's legacy Host * block is deprecated.
+    enableDefaultConfig = false;
     # OrbStack injects this include and requires it before any Host block
     # (home-manager emits includes at the top of the generated file).
     includes = ["~/.orbstack/ssh/config"];
