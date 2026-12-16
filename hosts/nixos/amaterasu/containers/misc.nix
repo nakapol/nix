@@ -3,7 +3,7 @@
 { pkgs, lib, config, ... }:
 
 {
-  age.secrets."misc.env".file = ../secrets/misc.env.age;
+  age.secrets."misc.env".file = ../../../../secrets/misc.env.age;
 
   # Runtime
   virtualisation.podman = {

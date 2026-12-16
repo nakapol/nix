@@ -30,7 +30,6 @@ hosts/
         homeassistant.nix  homeassistant
         misc.nix           actual, bytestash, it-tools, mazanoke, release-bot, vaultwarden
         seedbox.nix        jellyfin, sonarr, radarr, prowlarr, qbittorrent, seerr, byparr, recyclarr
-      secrets/             agenix: rules + .age files
   darwin/                  darwin machines
     apollon/               this Mac (aarch64-darwin)
       configuration.nix    identity, homebrew, home-manager wiring
@@ -41,6 +40,8 @@ modules/
   shared/nix.nix           nix settings for both OSes
   nixos/                   (reserved)
   darwin/                  (reserved)
+secrets/                   agenix: rules + .age files (fleet-wide:
+                           keyed by recipients, used by hosts/nixos/amaterasu)
 ```
 
 ## Rebuild
@@ -104,13 +105,13 @@ Losing this machine without these means locked-out secrets:
 - [ ] Back up `~/.ssh/id_ed25519` (only agenix editing key) somewhere safe
 - [ ] Back up NAS `/etc/ssh/ssh_host_*` (only activation decryptor)
 - [ ] Push the repo somewhere (`nas` remote, bundle on USB, anything)
-- [ ] `hosts/nixos/amaterasu/secrets/README.md` is the recovery manual —
-  it lists every key and how to re-mint it
+- [ ] `secrets/README.md` is the recovery manual — it lists every key
+  and how to re-mint it
 
 ## Editing
 
 - Format with the flake formatter: `nix fmt`.
-- Secrets: see `hosts/nixos/amaterasu/secrets/README.md` (agenix).
+- Secrets: see `secrets/README.md` (agenix).
 - `containers/` (under `hosts/nixos/amaterasu/`) is compose2nix-
   generated output, imported by the flake as-is — don't hand-edit the
   service definitions.

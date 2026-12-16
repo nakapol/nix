@@ -46,7 +46,7 @@ mazanoke, release-bot, vaultwarden).
 ## Rekey cheat sheet
 
 ```sh
-cd hosts/nixos/amaterasu/secrets   # this repo root
+cd secrets   # relative to the repo root
 agenix -e <file>.age        # rotate a value ($EDITOR, re-encrypts on save)
 agenix -r                   # after editing agenix-rules.nix (new recipients)
 agenix -c                   # check recipients vs rules
