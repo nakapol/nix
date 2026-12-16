@@ -1,8 +1,4 @@
-{ pkgs, ... }:
-
-{
-  imports = [ ./nix.nix ];
-
+{pkgs, ...}: {
   time.timeZone = "Asia/Bangkok";
 
   zramSwap = {
@@ -31,6 +27,6 @@
   };
 
   virtualisation.containers.registries.settings = {
-    unqualified-search-registries = [ "docker.io" ];
+    unqualified-search-registries = ["docker.io"];
   };
 }

@@ -1,8 +1,4 @@
-{ ... }:
-
-{
-  imports = [ ../../modules/devtools.nix ];
-
+{...}: {
   home.username = "nakapol";
   home.homeDirectory = "/Users/nakapol";
   home.stateVersion = "26.11";
@@ -17,7 +13,7 @@
     oh-my-zsh = {
       enable = true;
       theme = "robbyrussell";
-      plugins = [ "git" ];
+      plugins = ["git"];
     };
     # Kept from the old ~/.zshrc: OrbStack integration (OrbStack stays as a cask).
     # Homebrew is a Nix-managed backend now: keep `brew` reachable for

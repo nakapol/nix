@@ -1,11 +1,14 @@
-{ config, lib, pkgs, ... }:
-
 {
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
   users.mutableUsers = false;
 
   users.users.root.hashedPassword = "!";
 
-  age.secrets.aneekl-password.file = ../secrets/aneekl-password.age;
+  age.secrets.aneekl-password.file = ../../secrets/aneekl-password.age;
   users.users.aneekl = {
     isNormalUser = true;
     hashedPasswordFile = config.age.secrets.aneekl-password.path;
