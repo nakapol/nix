@@ -18,8 +18,6 @@
     jq
   ];
 
-  programs.git.enable = true;
-
   virtualisation.containers.registries.settings = {
     unqualified-search-registries = ["docker.io"];
   };
