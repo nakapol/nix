@@ -1,7 +1,10 @@
 { pkgs, inputs, ... }:
 
 {
-  imports = [ ../../modules/darwin.nix ];
+  imports = [
+    ../../modules/darwin.nix
+    inputs.home-manager.darwinModules.home-manager
+  ];
 
   system.primaryUser = "nakapol";
   system.stateVersion = 6;
@@ -11,6 +14,10 @@
     name = "nakapol";
     home = "/Users/nakapol";
   };
+
+  networking.hostName = "apollon";
+  networking.computerName = "Apollon";
+  networking.localHostName = "apollon";
 
   # GUI terminal from nixpkgs (gets a /Applications link); remaining
   # GUI apps stay as nix-managed casks below.

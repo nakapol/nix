@@ -9,12 +9,12 @@
   users.users.aneekl = {
     isNormalUser = true;
     hashedPasswordFile = config.age.secrets.aneekl-password.path;
-    extraGroups = [ 
-	"wheel" 
-	"networkmanager" 
-	# "docker" 
-	"podman"
-	];
+    extraGroups = [
+      "wheel"
+      "networkmanager"
+      # "docker"
+      "podman"
+    ];
     packages = with pkgs; [
       tree
     ];

@@ -1,14 +1,7 @@
-{ config, lib, pkgs, ... }:
+{ pkgs, ... }:
 
 {
-  nix = {
-    settings.experimental-features = [ "nix-command" "flakes" ];
-    gc = {
-      automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 30d";
-    };
-  };
+  imports = [ ./nix.nix ];
 
   time.timeZone = "Asia/Bangkok";
 
@@ -34,8 +27,8 @@
     config = {
       user.name = "aneekl";
       user.email = "aneekl014@gmail.com";
+    };
   };
-};
 
   virtualisation.containers.registries.settings = {
     unqualified-search-registries = [ "docker.io" ];

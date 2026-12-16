@@ -1,22 +1,12 @@
 { pkgs, ... }:
 
 {
+  imports = [ ./nix.nix ];
+
   fonts.packages = with pkgs; [
     atkinson-hyperlegible-mono
     intel-one-mono
   ];
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  nix.gc = {
-    automatic = true;
-    # Like modules/core.nix weekly GC, expressed as a launchd interval.
-    interval = {
-      Weekday = 0;
-      Hour = 3;
-      Minute = 0;
-    };
-    options = "--delete-older-than 30d";
-  };
-
   # Homebrew stays only as a declarative backend for things nixpkgs
   # cannot provide (casks in configuration.nix plus these formulae).
   # cleanup = "uninstall" removes any brew formula/cask not listed here.
