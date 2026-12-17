@@ -36,6 +36,7 @@
     initContent = ''
       source ~/.orbstack/shell/init.zsh 2>/dev/null || :
       export PATH="$PATH:/opt/homebrew/bin"
+      export SSH_AUTH_SOCK=/Users/nakapol/.bitwarden-ssh-agent.sock
     '';
   };
 }
