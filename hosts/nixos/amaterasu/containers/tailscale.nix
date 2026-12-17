@@ -32,6 +32,7 @@
     ];
     log-driver = "journald";
     extraOptions = [
+      "--label=io.containers.autoupdate=registry"
       "--cap-add=net_admin"
       "--cap-add=net_raw"
       "--device=/dev/net/tun:/dev/net/tun:rwm"
