@@ -64,7 +64,6 @@ hosts/
     hardware-configuration.nix   generated, do not hand-edit
     boot.nix               systemd-boot + dual-ESP mirror
     networking.nix         bond0 -> br0, static IP (nftables firewall)
-    tailscale.nix          tailnet client, nftables mode
     sysctl.nix             kernel/network tuning
     core.nix               timezone, zram, base packages, git config
     storage.nix            hd-idle spindown, bcachefs scrub
@@ -73,6 +72,7 @@ hosts/
     docker.nix             optional docker backend (not enabled in flake)
     containers/            podman stacks (compose2nix), imported by flake
       proxy.nix            caddy, pocket-id, tinyauth
+      tailscale.nix        tailscale container (subnet router)
       homeassistant.nix    homeassistant
       misc.nix             actual, bytestash, it-tools, mazanoke, release-bot, vaultwarden
       seedbox.nix          jellyfin, sonarr, radarr, prowlarr, qbittorrent, seerr, byparr, recyclarr

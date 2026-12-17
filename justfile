@@ -22,4 +22,4 @@ check-apollon:
 
 # Format nix files (containers/ excluded: compose2nix output)
 fmt:
-    nix run .#formatter.aarch64-darwin -- $(git ls-files '*.nix' | grep -v '^containers/')
+    nix run .#formatter.aarch64-darwin -- $(git ls-files '*.nix' | grep -v '/containers/')
