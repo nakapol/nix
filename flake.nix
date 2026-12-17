@@ -46,6 +46,7 @@
         ./hosts/nixos/amaterasu/graphics.nix
         ./hosts/nixos/amaterasu/users.nix
         ./hosts/nixos/amaterasu/containers/proxy.nix
+        ./hosts/nixos/amaterasu/containers/tailscale.nix
         ./hosts/nixos/amaterasu/containers/homeassistant.nix
         ./hosts/nixos/amaterasu/containers/misc.nix
         ./hosts/nixos/amaterasu/containers/seedbox.nix
