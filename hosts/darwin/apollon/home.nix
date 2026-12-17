@@ -11,17 +11,6 @@
     # OrbStack injects this include and requires it before any Host block
     # (home-manager emits includes at the top of the generated file).
     includes = ["~/.orbstack/ssh/config"];
-    settings = {
-      # Push to the Tangled knot: the registered key is the mldsa one, and
-      # the knot gives up if a wrong key is offered first — hence IdentitiesOnly.
-      "tangled.org" = {
-        hostname = "tangled.org";
-        user = "git";
-        identityFile = "~/.ssh/id_mldsa44_ed25519";
-        identitiesOnly = true;
-        addressFamily = "inet";
-      };
-    };
   };
 
   programs.git = {
