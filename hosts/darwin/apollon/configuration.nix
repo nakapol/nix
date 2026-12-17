@@ -29,6 +29,7 @@
 
   homebrew.casks = [
     "appcleaner"
+    "bitwarden"
     "brave-browser"
     "discord"
     "iina"
@@ -50,7 +51,6 @@
   ];
 
   homebrew.masApps = {
-    Bitwarden = 1352778147;
     wBlock = 6746388723;
   };
 }
