@@ -17,7 +17,7 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   fileSystems."/boot2" = {
-    device = "/dev/disk/by-label/nixboot1";
+    device = "LABEL=nixboot2";
     fsType = "vfat";
     options = [ "umask=0077" "nofail" ];
   };
