@@ -18,7 +18,7 @@
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/D883-282C";
+    device = "LABEL=nixboot1";
     fsType = "vfat";
     options = [ "fmask=0022" "dmask=0022" ];
   };
