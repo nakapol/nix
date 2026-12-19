@@ -19,6 +19,6 @@
   fileSystems."/boot2" = {
     device = "LABEL=nixboot2";
     fsType = "vfat";
-    options = [ "umask=0077" "nofail" "nofail" "x-systemd.device-timeout=5s" ];
+    options = [ "umask=0077" "nofail" "x-systemd.device-timeout=5s" ];
   };
 }
