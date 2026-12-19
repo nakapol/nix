@@ -11,7 +11,7 @@
         exit 1
       fi
 
-      ${pkgs.rsync}/bin/rsync -rt --delete /boot/ /boot2/
+      ${pkgs.rsync}/bin/rsync -rt --delete /boot1/ /boot2/
     '';
   };
   boot.loader.efi.canTouchEfiVariables = true;
@@ -19,6 +19,6 @@
   fileSystems."/boot2" = {
     device = "LABEL=nixboot2";
     fsType = "vfat";
-    options = [ "umask=0077" "nofail" ];
+    options = [ "umask=0077" "nofail" "nofail" "x-systemd.device-timeout=5s" ];
   };
 }
