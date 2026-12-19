@@ -2,6 +2,7 @@
 
 {
   # Bootloader & Dual-ESP Redundancy
+  boot.loader.efi.efiSysMountPoint = "/boot1";
   boot.loader.systemd-boot = {
     enable = true;
     configurationLimit = 10;
@@ -16,9 +17,15 @@
   };
   boot.loader.efi.canTouchEfiVariables = true;
 
+  fileSystems."/boot1" = {
+    device = "LABEL=nixboot1";
+    fsType = "vfat";
+    options = [ "fmask=0077" "dmask=0077" "nofail" "x-systemd.device-timeout=5s" ];
+  };
+
   fileSystems."/boot2" = {
     device = "LABEL=nixboot2";
     fsType = "vfat";
-    options = [ "umask=0077" "nofail" "x-systemd.device-timeout=5s" ];
+    options = [ "fmask=0077" "dmask=0077" "nofail" "x-systemd.device-timeout=5s" ];
   };
 }
