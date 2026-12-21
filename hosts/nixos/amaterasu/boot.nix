@@ -5,7 +5,7 @@
   boot.loader.efi.efiSysMountPoint = "/boot1";
   boot.loader.systemd-boot = {
     enable = true;
-    configurationLimit = 10;
+    configurationLimit = 20;
     extraInstallCommands = ''
       if ! mountpoint -q /boot2; then
         echo "ERROR: second ESP is not mounted at /boot2" >&2
