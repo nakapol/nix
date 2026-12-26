@@ -37,6 +37,7 @@
     "microsoft-excel"
     "microsoft-powerpoint"
     "microsoft-word"
+    "opencode-desktop"
     "orbstack"
     "raspberry-pi-imager"
     "spotify"
