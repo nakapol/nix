@@ -25,7 +25,7 @@
   home-manager.extraSpecialArgs = {inherit inputs;};
   # Existing ~/.zshrc, ~/.oh-my-zsh etc. are moved aside, not deleted.
   home-manager.backupFileExtension = "backup";
-  home-manager.users.nakapol.imports = [./home.nix ./devtools.nix];
+  home-manager.users.nakapol.imports = [./home.nix ./devtools.nix ./opencode.nix];
 
   homebrew.casks = [
     "appcleaner"
