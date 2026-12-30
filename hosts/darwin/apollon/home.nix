@@ -19,7 +19,19 @@
     oh-my-zsh = {
       enable = true;
       theme = "robbyrussell";
-      plugins = ["git"];
+      plugins = [
+        "brew"
+        "colored-man-pages"
+        "copybuffer"
+        "copypath"
+        "extract"
+        "gh"
+        "git"
+        "jsontools"
+        "macos"
+        "sudo"
+        "z"
+      ];
     };
     # Homebrew is a Nix-managed backend: keep `brew` reachable for
     # `brew upgrade` without letting it shadow Nix (append, don't prepend).
