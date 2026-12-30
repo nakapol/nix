@@ -13,14 +13,9 @@
       upgrade = false;
       cleanup = "uninstall";
     };
-    taps = ["filosottile/musl-cross"];
     brews = [
-      # Linux cross compilers (nixpkgs pkgsCross is not a drop-in for this workflow)
-      "filosottile/musl-cross/musl-cross"
       # macOS cleaner, no nixpkgs equivalent (nixpkgs `mole` is an SSH tool)
       "mole"
-      # Not in nixpkgs; keep via brew until it lands upstream
-      "pi-coding-agent"
     ];
   };
 }

@@ -123,8 +123,8 @@ Losing this machine without these means locked-out secrets:
 
 ## Homebrew rules (apollon)
 
-Homebrew is only a declarative backend — casks plus 3 formulae with no
-nixpkgs equivalent (`musl-cross`, `mole`, `pi-coding-agent`). Phase B
+Homebrew is only a declarative backend — casks plus 1 formula with no
+nixpkgs equivalent (`mole`). Phase B
 (later): replace the remaining casks natively, run brew's `uninstall.sh`,
 and drop the `homebrew` block.
 
@@ -133,8 +133,7 @@ and drop the `homebrew` block.
 - Upgrade with `brew upgrade --formula` only. Bare `brew upgrade` also
   bumps casks out from under nix — let casks update via rebuild or their
   own self-updaters instead.
-- `node` stays on brew: it's `pi-coding-agent`'s dependency, not a user
-  install (your own node is nix's `nodejs_26`).
+- `node` is nix-managed (`nodejs_26`); no brew `node` formula needed.
 
 ## Fresh device (apollon)
 
