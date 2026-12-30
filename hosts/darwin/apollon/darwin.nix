@@ -16,6 +16,8 @@
     brews = [
       # macOS cleaner, no nixpkgs equivalent (nixpkgs `mole` is an SSH tool)
       "mole"
+      # RAR extraction; free Homebrew alternative to unfree `unrar`
+      "unar"
       # Apple's Linux container runtime; service runs via launchd below
       "container"
     ];

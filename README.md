@@ -121,8 +121,8 @@ Losing this machine without these means locked-out secrets:
 
 ## Homebrew rules (apollon)
 
-Homebrew is only a declarative backend — casks plus 2 formulae
-(`mole`, `container`). Phase B
+Homebrew is only a declarative backend — casks plus 3 formulae
+(`mole`, `unar`, `container`). Phase B
 (later): replace the remaining casks natively, run brew's `uninstall.sh`,
 and drop the `homebrew` block.
 
