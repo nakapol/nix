@@ -16,6 +16,7 @@
   inputs.fenix.inputs.nixpkgs.follows = "nixpkgs";
 
   inputs.mcp-nixos.url = "github:utensils/mcp-nixos";
+  inputs.mcp-nixos.inputs.nixpkgs.follows = "nixpkgs";
 
   outputs = inputs @ {
     self,

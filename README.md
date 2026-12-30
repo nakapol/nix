@@ -38,16 +38,14 @@ so run it from nixpkgs):
 ```sh
 nix run nixpkgs#nixos-rebuild -- switch --flake .#amaterasu \
   --target-host aneekl@192.168.1.16 --build-host aneekl@192.168.1.16 \
-  --elevate=sudo
+  --elevate=sudo --ask-elevate-password
 ```
 
 `--build-host` matters: your Mac can't compile the x86_64 closure, so the
 NAS builds its own config and the Mac only orchestrates. Activation needs
 root — nixos-rebuild SSHes in as `aneekl` (wheel) and elevates with
-remote sudo. If the NAS still wants a sudo password, add
-`--ask-elevate-password`, or set `security.sudo.wheelNeedsPassword = false`
-on the NAS for passwordless rebuilds (no TTY exists for a prompt
-otherwise). On the NAS itself, the equivalent is
+remote sudo. `--ask-elevate-password` prompts locally for that password;
+the justfile passes it automatically. On the NAS itself, the equivalent is
 `sudo nixos-rebuild switch --flake .#amaterasu` from a repo checkout.
 
 ## Layout

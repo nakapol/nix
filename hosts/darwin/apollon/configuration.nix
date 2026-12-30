@@ -6,6 +6,9 @@
   system.primaryUser = "nakapol";
   system.stateVersion = 6;
 
+  # Home Manager uses the system package set, so the overlay applies here.
+  nixpkgs.overlays = [inputs.mcp-nixos.overlays.default];
+
   # Declared so home-manager picks up username/home automatically.
   users.users.nakapol = {
     name = "nakapol";
