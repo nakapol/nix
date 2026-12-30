@@ -123,8 +123,8 @@ Losing this machine without these means locked-out secrets:
 
 ## Homebrew rules (apollon)
 
-Homebrew is only a declarative backend — casks plus 1 formula with no
-nixpkgs equivalent (`mole`). Phase B
+Homebrew is only a declarative backend — casks plus 2 formulae
+(`mole`, `container`). Phase B
 (later): replace the remaining casks natively, run brew's `uninstall.sh`,
 and drop the `homebrew` block.
 
@@ -148,4 +148,4 @@ Before the first rebuild:
 
 Expect to re-log into everything: nix restores machine state (packages,
 casks, fonts, shell), not personal state (browser profiles, app sessions,
-SSH/GPG keys, OrbStack VMs).
+SSH/GPG keys, container images).

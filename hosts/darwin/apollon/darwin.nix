@@ -16,6 +16,12 @@
     brews = [
       # macOS cleaner, no nixpkgs equivalent (nixpkgs `mole` is an SSH tool)
       "mole"
+      # Apple's Linux container runtime; current Homebrew package + service integration
+      {
+        name = "container";
+        restart_service = "changed";
+        postinstall = "container system kernel set --recommended";
+      }
     ];
   };
 }
