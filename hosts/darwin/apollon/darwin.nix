@@ -16,12 +16,18 @@
     brews = [
       # macOS cleaner, no nixpkgs equivalent (nixpkgs `mole` is an SSH tool)
       "mole"
-      # Apple's Linux container runtime; current Homebrew package + service integration
-      {
-        name = "container";
-        start_service = true;
-        restart_service = "changed";
-      }
+      # Apple's Linux container runtime; service runs via launchd below
+      "container"
     ];
+  };
+
+  launchd.user.agents.container = {
+    command = "/opt/homebrew/opt/container/bin/container system start --disable-kernel-install";
+    serviceConfig = {
+      RunAtLoad = true;
+      LimitLoadToSessionType = ["Aqua" "Background" "StandardIO"];
+      StandardOutPath = "/opt/homebrew/var/log/container.log";
+      StandardErrorPath = "/opt/homebrew/var/log/container.log";
+    };
   };
 }
