@@ -19,8 +19,8 @@
       # Apple's Linux container runtime; current Homebrew package + service integration
       {
         name = "container";
+        start_service = true;
         restart_service = "changed";
-        postinstall = "container system kernel set --recommended";
       }
     ];
   };
