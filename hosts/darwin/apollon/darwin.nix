@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{pkgs, ...}: let
+  containerStart = pkgs.writeShellScript "Apple-Container" ''
+    exec /opt/homebrew/opt/container/bin/container system start --disable-kernel-install
+  '';
+in {
   fonts.packages = with pkgs; [
     atkinson-hyperlegible-mono
     intel-one-mono
@@ -22,8 +26,8 @@
   };
 
   launchd.user.agents.container = {
-    command = "/opt/homebrew/opt/container/bin/container system start --disable-kernel-install";
     serviceConfig = {
+      ProgramArguments = ["${containerStart}"];
       RunAtLoad = true;
       LimitLoadToSessionType = ["Aqua" "Background" "StandardIO"];
       StandardOutPath = "/opt/homebrew/var/log/container.log";
