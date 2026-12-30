@@ -7,6 +7,7 @@
 in {
   programs.opencode = {
     enable = true;
+    package = null; # opencode-desktop provides app and bundled CLI
     settings = {
       plugins = [
         "@mumme-it/opencode-caveman@1"
