@@ -44,6 +44,7 @@ in {
       python3
       restic
       rust-analyzer
+      tmux
       xdelta
     ]
     ++ [rust];
