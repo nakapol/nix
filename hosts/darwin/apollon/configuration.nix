@@ -1,4 +1,5 @@
 {
+  lib,
   pkgs,
   inputs,
   ...
@@ -8,6 +9,8 @@
 
   # Home Manager uses the system package set, so the overlay applies here.
   nixpkgs.overlays = [inputs.mcp-nixos.overlays.default];
+  nixpkgs.config.allowUnfreePredicate = pkg:
+    builtins.elem (lib.getName pkg) ["unrar"];
 
   # Declared so home-manager picks up username/home automatically.
   users.users.nakapol = {

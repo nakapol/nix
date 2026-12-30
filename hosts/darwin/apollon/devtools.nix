@@ -46,6 +46,7 @@ in {
       restic
       rust-analyzer
       tmux
+      unrar
       xdelta
     ]
     ++ [rust];
