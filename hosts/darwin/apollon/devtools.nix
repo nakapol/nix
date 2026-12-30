@@ -32,6 +32,7 @@ in {
       htop
       hugo
       imagemagick
+      libjxl
       mas
       mediainfo
       nmap
