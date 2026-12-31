@@ -1,0 +1,48 @@
+name: Update flake.lock
+
+on:
+  schedule:
+    - cron: "0 18 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-flake-lock
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Update flake.lock
+        run: nix flake update
+
+      - name: Check amaterasu
+        run: nix eval --raw .#nixosConfigurations.amaterasu.config.system.build.toplevel.drvPath
+
+      - name: Check apollon
+        run: nix eval --raw .#darwinConfigurations.apollon.system.drvPath
+
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: update-flake-lock
+          delete-branch: true
+          add-paths: flake.lock
+          title: "Update flake.lock"
+          commit-message: "update flake.lock"
+          body: |
+            Automated `nix flake update`.
+
+            Checks both host configurations with `nix eval` before opening this PR.
