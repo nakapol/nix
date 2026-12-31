@@ -1,4 +1,7 @@
 {pkgs, ...}: {
+  # Pin the Linux kernel to the 7.3 series.
+  boot.kernelPackages = pkgs.linuxPackages_7_3;
+
   # Bootloader & Dual-ESP Redundancy
   boot.loader.efi.efiSysMountPoint = "/boot1";
   boot.loader.systemd-boot = {
