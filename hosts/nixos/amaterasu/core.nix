@@ -21,4 +21,6 @@
   virtualisation.containers.registries.settings = {
     unqualified-search-registries = ["docker.io"];
   };
+
+  services.journald.settings.Journal.SystemMaxUse = "1G";
 }
