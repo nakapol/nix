@@ -31,6 +31,10 @@
     enable = true;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
+    shellAliases = {
+      deploy-apollon = "sudo darwin-rebuild switch --flake /Users/nakapol/nix#apollon";
+      deploy-amaterasu = "nix run nixpkgs#nixos-rebuild -- switch --flake /Users/nakapol/nix#amaterasu --target-host aneekl@amaterasu-deploy --build-host aneekl@amaterasu-deploy --elevate=sudo --ask-elevate-password";
+    };
     oh-my-zsh = {
       enable = true;
       theme = "robbyrussell";

@@ -10,7 +10,7 @@ deploy-apollon:
 # build to the NAS itself. Use `just deploy-amaterasu local` when run
 # inside a repo checkout ON the NAS.
 deploy-amaterasu mode='remote':
-    @if [ '{{mode}}' = 'local' ]; then sudo nixos-rebuild switch --flake .#amaterasu; else nix run nixpkgs#nixos-rebuild -- switch --flake .#amaterasu --target-host aneekl@192.168.1.16 --build-host aneekl@192.168.1.16 --elevate=sudo --ask-elevate-password; fi
+    @if [ '{{mode}}' = 'local' ]; then sudo nixos-rebuild switch --flake .#amaterasu; else nix run nixpkgs#nixos-rebuild -- switch --flake .#amaterasu --target-host aneekl@amaterasu-deploy --build-host aneekl@amaterasu-deploy --elevate=sudo --ask-elevate-password; fi
 
 # Type-check amaterasu without building anything
 check-amaterasu:
