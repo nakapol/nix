@@ -10,6 +10,21 @@
     settings.user.email = "aneekl014@gmail.com";
   };
 
+  home.file.".ssh/amaterasu_deploy.pub".text = ''
+    ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJPr1DOvydSRSMJl05N5rk+lXAX0lBFNBCd84MCxuOIb amaterasu-deploy
+  '';
+
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    settings."amaterasu-deploy" = {
+      HostName = "192.168.1.16";
+      User = "aneekl";
+      IdentityFile = "/Users/nakapol/.ssh/amaterasu_deploy.pub";
+      IdentitiesOnly = true;
+    };
+  };
+
   programs.bash.enable = true;
 
   programs.zsh = {
