@@ -7,24 +7,22 @@ graph: every module each machine loads is listed explicitly in
 
 ## Quick start
 
-```sh
-nix run nixpkgs#just -- deploy-apollon       # rebuild this Mac
-nix run nixpkgs#just -- deploy-amaterasu     # rebuild the NAS over SSH
-```
+On apollon, zsh aliases from `hosts/darwin/apollon/home.nix`:
 
-Prefer installing `just` persistently: `nix profile install nixpkgs#just`,
-then drop the `nix run nixpkgs#just --` prefix.
+```sh
+deploy-apollon       # rebuild this Mac
+deploy-amaterasu     # rebuild the NAS over SSH
+```
 
 | Command | What it does |
 |---|---|
-| `just deploy-apollon` | `darwin-rebuild switch` on this Mac |
-| `just deploy-amaterasu` | rebuild the NAS over SSH (`local` arg = run inside a checkout **on** the NAS) |
-| `just check-amaterasu` / `check-apollon` | type-check a whole host config via `nix eval` — no build, near-instant |
-| `just fmt` | alejandra, skips `containers/` (compose2nix output) |
+| `deploy-apollon` | `darwin-rebuild switch` on this Mac |
+| `deploy-amaterasu` | rebuild the NAS over SSH through `aneekl@amaterasu-deploy` |
+| `nix eval --raw .#nixosConfigurations.amaterasu.config.system.build.toplevel.drvPath` | type-check amaterasu via `nix eval` — no build, near-instant |
+| `nix eval --raw .#darwinConfigurations.apollon.system.drvPath` | type-check apollon via `nix eval` |
+| `nix run .#formatter.aarch64-darwin -- <files>` | alejandra formatting, skips `containers/` (compose2nix output) |
 
-Full command list: `just --list`.
-
-### Rebuild without `just`
+### Manual rebuild
 
 Mac:
 
@@ -37,15 +35,15 @@ so run it from nixpkgs):
 
 ```sh
 nix run nixpkgs#nixos-rebuild -- switch --flake .#amaterasu \
-  --target-host aneekl@192.168.1.16 --build-host aneekl@192.168.1.16 \
+  --target-host aneekl@amaterasu-deploy --build-host aneekl@amaterasu-deploy \
   --elevate=sudo --ask-elevate-password
 ```
 
 `--build-host` matters: your Mac can't compile the x86_64 closure, so the
 NAS builds its own config and the Mac only orchestrates. Activation needs
 root — nixos-rebuild SSHes in as `aneekl` (wheel) and elevates with
-remote sudo. `--ask-elevate-password` prompts locally for that password;
-the justfile passes it automatically. On the NAS itself, the equivalent is
+remote sudo. `--ask-elevate-password` prompts locally for that password.
+On the NAS itself, the equivalent is
 `sudo nixos-rebuild switch --flake .#amaterasu` from a repo checkout.
 
 ## Layout
@@ -89,9 +87,8 @@ secrets/                   agenix rules + .age files — fleet-wide (keyed by
 
 ## Editing
 
-- Format: `just fmt` (equivalently
-  `nix run .#formatter.aarch64-darwin -- <files>`). Skip `containers/`
-  in manual runs — it's compose2nix output.
+- Format: `nix run .#formatter.aarch64-darwin -- <files>`. Skip
+  `containers/` in manual runs — it's compose2nix output.
 - `containers/*` are generated service definitions, imported as-is —
   regenerate from compose, don't hand-edit the deployments.
 - Secrets: see `secrets/README.md` (agenix) — run `cd secrets && agenix -e`.
