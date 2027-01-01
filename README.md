@@ -110,8 +110,8 @@ Notes that still apply:
 
 Losing this machine without these means locked-out secrets:
 
-- [ ] Back up `~/.ssh/id_ed25519` (only agenix editing key) somewhere safe
-- [ ] Back up NAS `/etc/ssh/ssh_host_*` (only activation decryptor)
+- [ ] Back up `~/.ssh/id_ed25519` and `~/.ssh/aneekl_agenix_rsa` (agenix editing keys) somewhere safe
+- [ ] Back up NAS `/etc/ssh/ssh_host_*` (activation decryptors)
 - [ ] Push the repo somewhere (`nas` remote, bundle on USB, anything)
 - [ ] `secrets/README.md` is the recovery manual — it lists every key
   and how to re-mint it.

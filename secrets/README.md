@@ -3,9 +3,11 @@
 Names and recovery recipes only — **never values**. If a key below is lost
 along with its `.age` file, follow the recipe to mint a fresh one.
 
-Key backups: your SSH key (`~/.ssh/id_ed25519`) and the NAS host keys
-(`/etc/ssh/ssh_host_*`) are the only decryptors. Lose both and everything
-below must be recreated from scratch using this file.
+Key backups: current secrets are encrypted to both the old Ed25519 keys
+(`~/.ssh/id_ed25519`, `/etc/ssh/ssh_host_ed25519_key`) and the new RSA-4096
+keys (`~/.ssh/aneekl_agenix_rsa`, `/etc/ssh/ssh_host_rsa_key`). Lose all
+decryptors and everything below must be recreated from scratch using this
+file.
 
 ## `aneekl-password.age`
 
@@ -47,10 +49,11 @@ mazanoke, release-bot, vaultwarden).
 
 ```sh
 cd secrets   # relative to the repo root
-agenix -e <file>.age        # rotate a value ($EDITOR, re-encrypts on save)
-agenix -r                   # after editing agenix-rules.nix (new recipients)
-agenix -c                   # check recipients vs rules
+agenix -e <file>.age -i ~/.ssh/aneekl_agenix_rsa   # rotate a value ($EDITOR)
+agenix -r -i ~/.ssh/id_ed25519                     # transitional rekey while old recipients remain
+agenix -r -i ~/.ssh/aneekl_agenix_rsa              # rekey after Ed25519 removal
+agenix -c                                          # check recipients vs rules
 git commit && git push
-nixos-rebuild switch --flake .#amaterasu --target-host aneekl@192.168.1.16 --build-host aneekl@192.168.1.16 --elevate=sudo --ask-elevate-password
+nixos-rebuild switch --flake .#amaterasu --target-host aneekl@amaterasu-deploy --build-host aneekl@amaterasu-deploy --elevate=sudo --ask-elevate-password
 systemctl restart podman-<name>   # containers keep old env until restarted
 ```
