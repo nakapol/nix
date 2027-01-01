@@ -4,7 +4,6 @@
     package = null; # opencode-desktop provides app and bundled CLI
     settings = {
       plugins = [
-        "@mumme-it/opencode-caveman@1"
         "@prevalentware/opencode-goal-plugin@0.1.114"
       ];
       mcp.servers.nixos = {
