@@ -29,6 +29,7 @@
 
   services.openssh = {
     enable = true;
+    authorizedKeysInHomedir = false;
     hostKeys = [
       {
         path = "/etc/ssh/ssh_host_rsa_key";
