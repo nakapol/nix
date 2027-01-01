@@ -9,6 +9,7 @@
     {
         email aneekl014@gmail.com
         acme_dns cloudflare {env.CF_TOKEN}
+        key_type p384
     }
     (auth_tinyauth) {
       forward_auth tinyauth:3000 {
