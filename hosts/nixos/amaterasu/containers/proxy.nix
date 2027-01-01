@@ -51,7 +51,7 @@
 
   # Containers
   virtualisation.oci-containers.containers."caddy" = {
-    image = "ghcr.io/aneekl/caddy-docker:2.11.4";
+    image = "ghcr.io/nakapol/caddy-docker:latest";
     environment = {
       "CADDY_DOCKER_CADDYFILE_PATH" = "/etc/caddy/Caddyfile";
       "TZ" = "Asia/Bangkok";
