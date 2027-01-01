@@ -1,7 +1,6 @@
 {pkgs, ...}: {
   # Intel Jasper Lake (N5095) QuickSync / VA-API / OpenCL
   hardware.enableRedistributableFirmware = true;
-  boot.kernelParams = ["i915.enable_guc=2"];
 
   hardware.graphics = {
     enable = true;

@@ -2,6 +2,16 @@
   # Pin the Linux kernel to the 7.3 series.
   boot.kernelPackages = pkgs.linuxPackages_7_3;
 
+  # Temporary diagnostic boot settings for the 7.3 kernel.
+  boot.consoleLogLevel = 8;
+  boot.kernelParams = [
+    "nomodeset"
+    "ignore_loglevel"
+    "systemd.log_level=debug"
+    "systemd.log_target=console"
+  ];
+  boot.initrd.systemd.emergencyAccess = true;
+
   # Bootloader & Dual-ESP Redundancy
   boot.loader.efi.efiSysMountPoint = "/boot1";
   boot.loader.systemd-boot = {
