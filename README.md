@@ -110,8 +110,8 @@ Notes that still apply:
 
 Losing this machine without these means locked-out secrets:
 
-- [ ] Back up `~/.ssh/id_ed25519` and `~/.ssh/aneekl_agenix_rsa` (agenix editing keys) somewhere safe
-- [ ] Back up NAS `/etc/ssh/ssh_host_*` (activation decryptors)
+- [ ] Back up `~/.ssh/aneekl_agenix_rsa` (agenix editing key) somewhere safe
+- [ ] Back up NAS `/etc/ssh/ssh_host_rsa_key` (activation decryptor)
 - [ ] Push the repo somewhere (`nas` remote, bundle on USB, anything)
 - [ ] `secrets/README.md` is the recovery manual — it lists every key
   and how to re-mint it.
@@ -138,7 +138,7 @@ After that, plain `darwin-rebuild switch` as usual.
 Before the first rebuild:
 
 - [ ] Sign into the App Store (else `mas install` for Bitwarden/wBlock aborts activation)
-- [ ] Restore `~/.ssh/id_ed25519` (without it you can't `agenix -e`; NAS deploys still work)
+- [ ] Restore `~/.ssh/aneekl_agenix_rsa` (without it you can't `agenix -e`; RSA deploy keys live in Bitwarden)
 - [ ] Manually reinstall Helium, Crest, Unraid USB Creator (not nix-managed)
 
 Expect to re-log into everything: nix restores machine state (packages,

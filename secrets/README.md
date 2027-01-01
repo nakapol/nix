@@ -3,9 +3,8 @@
 Names and recovery recipes only — **never values**. If a key below is lost
 along with its `.age` file, follow the recipe to mint a fresh one.
 
-Key backups: current secrets are encrypted to both the old Ed25519 keys
-(`~/.ssh/id_ed25519`, `/etc/ssh/ssh_host_ed25519_key`) and the new RSA-4096
-keys (`~/.ssh/aneekl_agenix_rsa`, `/etc/ssh/ssh_host_rsa_key`). Lose all
+Key backups: secrets are encrypted to RSA-4096 keys
+(`~/.ssh/aneekl_agenix_rsa`, `/etc/ssh/ssh_host_rsa_key`). Lose both
 decryptors and everything below must be recreated from scratch using this
 file.
 
@@ -50,8 +49,7 @@ mazanoke, release-bot, vaultwarden).
 ```sh
 cd secrets   # relative to the repo root
 agenix -e <file>.age -i ~/.ssh/aneekl_agenix_rsa   # rotate a value ($EDITOR)
-agenix -r -i ~/.ssh/id_ed25519                     # transitional rekey while old recipients remain
-agenix -r -i ~/.ssh/aneekl_agenix_rsa              # rekey after Ed25519 removal
+agenix -r -i ~/.ssh/aneekl_agenix_rsa              # rekey after editing agenix-rules.nix
 agenix -c                                          # check recipients vs rules
 git commit && git push
 nixos-rebuild switch --flake .#amaterasu --target-host aneekl@amaterasu-deploy --build-host aneekl@amaterasu-deploy --elevate=sudo --ask-elevate-password
